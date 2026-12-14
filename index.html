@@ -2519,6 +2519,10 @@ html.dark .radar-dmt-input::placeholder {
 <span class="flex items-center gap-2"><i data-lucide="bookmark-check" class="w-4 h-4 text-emerald-500"></i><span>AI &amp; Câu lệnh đã lưu</span></span>
 <span id="mobileMenuSavedLabel" class="text-[11px] font-mono font-extrabold text-emerald-600 dark:text-emerald-300">0</span>
 </button>
+<button type="button" onclick="closeMobileTopToolsMenu(); openSiteStatsModal();" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 hover:bg-indigo-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 border border-slate-200/80 dark:border-slate-700 text-xs font-bold transition">
+<span class="flex items-center gap-2"><i data-lucide="bar-chart-3" class="w-4 h-4 text-indigo-500"></i><span>Thống kê &amp; Lượt truy cập</span></span>
+<span id="mobileMenuVisitsLabel" class="text-[11px] font-mono font-extrabold text-indigo-600 dark:text-indigo-300">—</span>
+</button>
 <button type="button" onclick="closeMobileTopToolsMenu(); document.getElementById('openGuideHeaderBtn').click();" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 hover:bg-indigo-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 border border-slate-200/80 dark:border-slate-700 text-xs font-bold transition">
 <span class="flex items-center gap-2"><i data-lucide="compass" class="w-4 h-4 text-amber-500"></i><span>Hướng dẫn sử dụng</span></span>
 </button>
@@ -2544,7 +2548,7 @@ html.dark .radar-dmt-input::placeholder {
 AI EduHub — <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-indigo-300 to-purple-300">Cẩm Nang AI & Tiện Ích Học Tập</span>
 </h1>
 <p class="v35-hide-sm text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
-Tổng hợp 6 AI học tập phổ biến kèm prompt mẫu và gợi ý cá nhân hóa theo lớp, môn, mục tiêu học.
+Tổng hợp <span id="heroCoreAiCount">6</span> AI học tập phổ biến kèm prompt mẫu và gợi ý cá nhân hóa theo lớp, môn, mục tiêu học.
 </p>
 </div>
 <div class="lg:col-span-4 hidden lg:block">
@@ -2553,7 +2557,7 @@ Tổng hợp 6 AI học tập phổ biến kèm prompt mẫu và gợi ý cá nh
 <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-900/20 to-transparent flex items-end p-4">
 <div class="flex items-center justify-between w-full text-xs">
 <span class="font-bold text-white flex items-center gap-1.5"><i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i> Chuẩn phương pháp Socratic</span>
-<span class="px-2 py-0.5 rounded bg-indigo-500/30 border border-indigo-400/40 text-indigo-200 font-mono text-[10px]">6 Core AI</span>
+<span id="heroCoreAiBadge" class="px-2 py-0.5 rounded bg-indigo-500/30 border border-indigo-400/40 text-indigo-200 font-mono text-[10px]">6 Core AI</span>
 </div>
 </div>
 </div>
@@ -2770,12 +2774,19 @@ Tất cả AI Chủ Lực (6)
 </button>
 </div>
 </div>
+<div class="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-slate-500 dark:text-slate-400">
+<span id="aiToolsResultCounter" class="font-semibold">Đang hiển thị 6 / 6 công cụ AI chủ lực</span>
+<button type="button" onclick="openSiteStatsModal()" class="inline-flex items-center gap-1.5 font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+<i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i>
+<span>Xem thống kê toàn trang</span>
+</button>
+</div>
 <div id="aiToolsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 </div>
 <div id="emptySearchState" class="hidden text-center py-12 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6">
 <i data-lucide="search-x" class="w-10 h-10 text-slate-400 mx-auto mb-2"></i>
 <h3 class="text-base font-bold">Không tìm thấy công cụ AI phù hợp ở Trang 1</h3>
-<p class="text-xs text-slate-500 mt-1 mb-4">Bạn có thể đặt lại bộ lọc hoặc xem thêm 5 tiện ích học tập và các công cụ AI bổ trợ ở Trang 5.</p>
+<p class="text-xs text-slate-500 mt-1 mb-4">Bạn có thể đặt lại bộ lọc hoặc xem thêm <span id="emptyStateUtilitiesCount">6</span> tiện ích học tập và <span id="emptyStateExtraAiCount">7</span> công cụ AI bổ trợ ở Trang 5.</p>
 <div class="flex justify-center gap-2">
 <button id="resetSearchBtn" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-500 transition">Hiển thị lại tất cả</button>
 </div>
@@ -2841,9 +2852,10 @@ TIÊU CHUẨN CHẤT LƯỢNG ĐẦU RA:
 <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-7 border border-slate-200/80 dark:border-slate-800 shadow-soft">
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
 <div class="lg:col-span-8 space-y-3">
-<div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+<div class="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
 <span class="px-2.5 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950/80">TRANG 2 / 5</span>
-<span>BẢN ĐỒ AI THEO TỪNG MÔN & KHỐI LỚP</span>
+<span>BẢN ĐỒ AI THEO TỪNG MÔN &amp; KHỐI LỚP</span>
+<span id="subjectCountSummaryBadge" class="normal-case tracking-normal px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-bold">7 nhóm môn • 4 khối lớp</span>
 </div>
 <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
 Chọn Đúng Công Cụ AI Cho Từng Môn Học (Lớp 8 – Lớp 12)
@@ -2913,6 +2925,9 @@ So sánh các chế độ AI và tạo đề kiểm tra, đề cương luyện t
 <button data-brand="perplexity" class="brand-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-indigo-50 transition">Perplexity</button>
 <button data-brand="deepseek" class="brand-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-indigo-50 transition">DeepSeek & NotebookLM</button>
 </div>
+</div>
+<div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+<span id="aiVersionsResultCounter" class="font-semibold">Đang hiển thị 5 / 5 nhóm AI</span>
 </div>
 <div id="aiVersionsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
 </div>
@@ -3172,6 +3187,9 @@ Tất cả (5 công cụ chủ lực)
 </div>
 </div>
 </div>
+<div class="flex items-center justify-between px-1 text-xs text-slate-500 dark:text-slate-400">
+<span id="officeToolsResultCounter" class="font-semibold">Đang hiển thị 5 / 5 công cụ Word &amp; Slide</span>
+</div>
 <div id="officeToolsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
 </div>
 <div class="space-y-4">
@@ -3207,7 +3225,7 @@ Tất cả (5 công cụ chủ lực)
         <span class="p5-hub-icon bg-indigo-100 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-300">
           <i data-lucide="layers" class="w-5 h-5"></i>
         </span>
-        <span class="p5-hub-count">6 công cụ</span>
+        <span id="p5HubUtilitiesCount" class="p5-hub-count">6 công cụ</span>
       </div>
       <div class="p5-hub-card-body">
         <h2>1. Công cụ học tập</h2>
@@ -3220,7 +3238,7 @@ Tất cả (5 công cụ chủ lực)
         <span class="p5-hub-icon bg-indigo-100 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-300">
           <i data-lucide="cpu" class="w-5 h-5"></i>
         </span>
-        <span class="p5-hub-count"><span class="hidden md:inline">7</span><span class="md:hidden">6</span> AI bổ trợ</span>
+        <span id="p5HubExtraAiCount" class="p5-hub-count">7 AI bổ trợ</span>
       </div>
       <div class="p5-hub-card-body">
         <h2>2. AI bổ trợ</h2>
@@ -3233,7 +3251,7 @@ Tất cả (5 công cụ chủ lực)
         <span class="p5-hub-icon bg-emerald-100 dark:bg-emerald-950/80 text-emerald-600 dark:text-emerald-300">
           <i data-lucide="timer" class="w-5 h-5"></i>
         </span>
-        <span class="p5-hub-count">3 tiện ích tích hợp</span>
+        <span id="p5HubFocusDocsCount" class="p5-hub-count">3 tiện ích tích hợp</span>
       </div>
       <div class="p5-hub-card-body">
         <h2>3. Tập trung và tài liệu</h2>
@@ -3302,6 +3320,9 @@ Sơ Đồ • Từ Vựng • Viết Văn
 </button>
 <button type="button" onclick="switchPage5Section('hub')" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold transition">Thu gọn</button>
 </div>
+</div>
+<div class="flex items-center justify-between px-1 text-xs text-slate-500 dark:text-slate-400">
+<span id="extraAiResultCounter" class="font-semibold">Đang hiển thị 7 / 7 AI bổ trợ</span>
 </div>
 <div id="extraAiToolsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 </div>
@@ -4041,15 +4062,84 @@ Cây hiện tại: Hạt giống • Cần 500 ml để trưởng thành.
 <button id="backToTopBtn" type="button" aria-label="Lên đầu trang" title="Lên đầu trang">
 <i data-lucide="chevrons-up" class="w-5 h-5"></i>
 </button>
+<div id="siteStatsModal" role="dialog" aria-modal="true" aria-labelledby="siteStatsModalTitle" tabindex="-1" class="eduhub-modal-backdrop fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+<div class="eduhub-modal-panel bg-white dark:bg-slate-900 rounded-3xl max-w-2xl w-full border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+<div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 bg-gradient-to-r from-indigo-50/80 to-emerald-50/50 dark:from-indigo-950/50 dark:to-slate-900">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-9 h-9 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+<i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+</div>
+<div class="min-w-0">
+<h2 id="siteStatsModalTitle" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white truncate">Thống Kê Hệ Thống &amp; Lượt Truy Cập</h2>
+<p class="text-[11px] text-slate-500 dark:text-slate-400">100% số liệu thực tế • Tự động đồng bộ theo dữ liệu trang</p>
+</div>
+</div>
+<button type="button" onclick="closeSiteStatsModal()" aria-label="Đóng bảng thống kê" class="w-9 h-9 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-slate-800 dark:text-slate-300 flex items-center justify-center transition shrink-0">
+<i data-lucide="x" class="w-4 h-4"></i>
+</button>
+</div>
+<div class="p-5 overflow-y-auto space-y-5 text-xs sm:text-sm">
+<div class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 space-y-3">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">1. Lượt truy cập website</span>
+<div class="flex items-center gap-2">
+<span id="modalVisitModeBadge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Đang đồng bộ...</span>
+<button type="button" onclick="refreshVisitStats(true)" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-bold text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 transition">
+<i data-lucide="refresh-cw" class="w-3 h-3"></i>
+<span>Làm mới</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+<div class="bg-white dark:bg-slate-900 rounded-xl p-3 border border-slate-200/80 dark:border-slate-800">
+<div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Tổng lượt truy cập (từ 09/12/2026)</div>
+<div id="modalTotalVisits" class="text-xl sm:text-2xl font-extrabold font-mono text-indigo-600 dark:text-indigo-400 mt-0.5">—</div>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-xl p-3 border border-slate-200/80 dark:border-slate-800">
+<div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Lượt hôm nay</div>
+<div id="modalTodayVisits" class="text-xl sm:text-2xl font-extrabold font-mono text-emerald-600 dark:text-emerald-400 mt-0.5">—</div>
+</div>
+<div class="col-span-2 sm:col-span-1 bg-white dark:bg-slate-900 rounded-xl p-3 border border-slate-200/80 dark:border-slate-800">
+<div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Chống đếm trùng F5</div>
+<div id="modalSessionStatus" class="text-xs font-extrabold text-slate-800 dark:text-slate-100 mt-1.5">Đã bảo vệ phiên này</div>
+</div>
+</div>
+<p id="modalVisitNote" class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+Mỗi phiên truy cập chỉ cộng đúng 1 lượt (tải lại trang F5 sẽ không cộng trùng).
+</p>
+</div>
+<div class="space-y-3">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">2. Số lượng tài nguyên tự động đếm trên web</span>
+<span id="modalViewportModeBadge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300">Chế độ máy tính</span>
+</div>
+<div id="modalCatalogBreakdownGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+</div>
+</div>
+</div>
+</div>
 <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-6 mt-8">
-<div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400 text-center sm:text-left">
+<div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex flex-col gap-3 text-xs text-slate-500 dark:text-slate-400">
+<div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
 <div class="flex items-center gap-2">
 <span class="w-6 h-6 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-bold shrink-0">AI</span>
-<span><strong class="text-slate-700 dark:text-slate-200">AI EduHub v4.3</strong> — Cẩm Nang AI & Tiện Ích Học Tập</span>
+<span><strong class="text-slate-700 dark:text-slate-200">AI EduHub v4.3</strong> — Cẩm Nang AI &amp; Tiện Ích Học Tập</span>
 </div>
+<button type="button" onclick="openSiteStatsModal()" class="inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800/90 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 border border-slate-200/90 dark:border-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200 transition shadow-sm" title="Bấm để xem chi tiết lượt truy cập và thống kê công cụ toàn trang">
+<span class="inline-flex items-center gap-1.5">
+<span id="footerVisitDot" class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+<span>Tổng lượt truy cập: <strong id="footerTotalVisits" class="font-mono text-indigo-600 dark:text-indigo-400">—</strong></span>
+</span>
+<span class="opacity-40">•</span>
+<span>Hôm nay: <strong id="footerTodayVisits" class="font-mono text-emerald-600 dark:text-emerald-400">—</strong></span>
+<span class="opacity-40 hidden sm:inline">•</span>
+<span class="hidden sm:inline">Kho công cụ: <strong id="footerTotalCatalogCount" class="font-mono text-slate-900 dark:text-white">—</strong></span>
+<span id="footerVisitModeBadge" class="px-1.5 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[10px] font-bold text-slate-600 dark:text-slate-300">Đang đếm...</span>
+</button>
 <div class="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1.5">
 <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
 <span>Dùng thuận tiện trên điện thoại và máy tính</span>
+</div>
 </div>
 </div>
 </footer>
@@ -7660,6 +7750,10 @@ QUY TRÌNH GIẢI ĐỀ 4 GIAI ĐOẠN CỐT LÕI:
           return rankA - rankB;
         });
       }
+      const p1Counter = document.getElementById('aiToolsResultCounter');
+      if (p1Counter) {
+        p1Counter.textContent = `Đang hiển thị ${filtered.length} / ${aiToolsData.length} công cụ AI chủ lực`;
+      }
       if (filtered.length === 0) {
         grid.innerHTML = '';
         emptyState.classList.remove('hidden');
@@ -7861,6 +7955,12 @@ QUY TRÌNH PHÂN TÍCH CHUẨN LỊCH SỬ & ĐỊA LÝ:
       const grid = document.getElementById('aiVersionsGrid');
       if (!grid) return;
       const list = aiVersionsData.filter(item => activeBrandFilter === 'all' || item.brand === activeBrandFilter);
+      const verCounter = document.getElementById('aiVersionsResultCounter');
+      if (verCounter) {
+        const shownVersions = list.reduce((sum, item) => sum + (Array.isArray(item.versions) ? item.versions.length : 0), 0);
+        const totalVersions = aiVersionsData.reduce((sum, item) => sum + (Array.isArray(item.versions) ? item.versions.length : 0), 0);
+        verCounter.textContent = `Đang hiển thị ${list.length} / ${aiVersionsData.length} nhóm (${shownVersions} / ${totalVersions} phiên bản AI)`;
+      }
       grid.innerHTML = list.map(item => `
         <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 p-5 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between space-y-4">
           <div class="space-y-3">
@@ -8332,6 +8432,10 @@ TIÊU CHUẨN CHẤT LƯỢNG ĐẦU RA:
       const grid = document.getElementById('officeToolsGrid');
       if (!grid) return;
       const list = officeToolsData.filter(item => activeOfficeCat === 'all' || item.category === activeOfficeCat);
+      const officeCounter = document.getElementById('officeToolsResultCounter');
+      if (officeCounter) {
+        officeCounter.textContent = `Đang hiển thị ${list.length} / ${officeToolsData.length} công cụ Word & Slide • ${officeWorkflowsData.length} quy trình hướng dẫn`;
+      }
       grid.innerHTML = list.map(tool => {
         const safeName = escapeInlineHandlerValue(tool.name);
         const externalUrl = safeExternalUrl(tool.url) || 'https://chatgpt.com';
@@ -8563,6 +8667,13 @@ TIÊU CHUẨN CHẤT LƯỢNG ĐẦU RA:
       const grid = document.getElementById('extraAiToolsGrid');
       if (!grid) return;
       const filtered = extraAiToolsData.filter(tool => activeExtraCat === 'all' || tool.extraCat === activeExtraCat);
+      const extraCounter = document.getElementById('extraAiResultCounter');
+      if (extraCounter) {
+        const isDesktop = window.matchMedia('(min-width: 768px)').matches;
+        const visibleFiltered = isDesktop ? filtered.length : filtered.filter(t => !t.desktopOnly).length;
+        const visibleTotal = isDesktop ? extraAiToolsData.length : extraAiToolsData.filter(t => !t.desktopOnly).length;
+        extraCounter.textContent = `Đang hiển thị ${visibleFiltered} / ${visibleTotal} AI bổ trợ` + (!isDesktop && extraAiToolsData.some(t => t.desktopOnly) ? ' (ẩn công cụ chỉ dùng máy tính)' : '');
+      }
       grid.innerHTML = filtered.map(t => buildStandardAICardHTML(t, false, true)).join('');
       lucide.createIcons();
     }
@@ -8670,8 +8781,14 @@ TIÊU CHUẨN CHẤT LƯỢNG ĐẦU RA:
       }
     }
     function updateSavedBadge() {
-      const total = savedTools.length + savedPrompts.length;
-      document.getElementById('savedCountBadge').textContent = total;
+      const uniqueTools = Array.isArray(savedTools) ? new Set(savedTools).size : 0;
+      const uniquePrompts = Array.isArray(savedPrompts) ? savedPrompts.length : 0;
+      const total = uniqueTools + uniquePrompts;
+      const badge = document.getElementById('savedCountBadge');
+      if (badge) badge.textContent = total;
+      const mobileLbl = document.getElementById('mobileMenuSavedLabel');
+      if (mobileLbl) mobileLbl.textContent = total;
+      if (typeof syncDynamicCatalogCounts === 'function') syncDynamicCatalogCounts();
     }
     function clearSavedAiCardsWordDownload() {
       if (window.__aiEduhubWordObjectUrl) {
@@ -11822,6 +11939,427 @@ YÊU CẦU LẬP LỘ TRÌNH ÔN TẬP 7 NGÀY THỰC CHIẾN:
       updateStepChrome();
       syncPersonalizationAcrossApp();
     })();
+    });
+
+    /* =========================================================================
+       AI EDUHUB V4.3 — HỆ THỐNG ĐẾM TỰ ĐỘNG & ĐẾM LƯỢT TRUY CẬP CHÍNH XÁC
+       - Đếm 100% theo dữ liệu thực tế & viewport hiện tại (desktop / mobile)
+       - Đếm lượt truy cập thực qua CounterAPI (HTTPS CORS) + fallback localStorage
+       - Chống cộng trùng khi tải lại trang (F5) bằng sessionStorage
+       ========================================================================= */
+    const VISIT_STATS_STORAGE_KEY = 'ai_eduhub_visit_stats_v43';
+    const VISIT_SESSION_KEY = 'ai_eduhub_visit_session_counted_v43';
+    const VISIT_TRACKING_SINCE = '09/12/2026';
+    const GLOBAL_TOTAL_VISIT_KEY = 'ai_eduhub_v43_total_visits_20261209';
+    const COUNT_API_BASE = 'https://countapi.mileshilliard.com/api/v1';
+    const siteVisitState = {
+      total: null,
+      today: null,
+      mode: 'loading', // 'global' | 'local' | 'loading'
+      sessionCounted: false,
+      lastUpdated: null,
+      localTotal: 0,
+      localToday: 0
+    };
+
+    function getLocalDateKey() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function formatVNNumber(num) {
+      if (typeof num !== 'number' || !Number.isFinite(num)) return '—';
+      return num.toLocaleString('vi-VN');
+    }
+
+    function isDesktopViewport() {
+      return typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(min-width: 768px)').matches;
+    }
+
+    function computeExactCatalogStats() {
+      const desktop = isDesktopViewport();
+      const coreAiCount = Array.isArray(aiToolsData) ? aiToolsData.length : 0;
+      const subjectGroupCount = Array.isArray(subjectsData) ? subjectsData.length : 0;
+      const gradeCount = gradeFocusData ? Object.keys(gradeFocusData).length : 0;
+      const modelGroupCount = Array.isArray(aiVersionsData) ? aiVersionsData.length : 0;
+      const modelVersionCount = Array.isArray(aiVersionsData)
+        ? aiVersionsData.reduce((sum, g) => sum + (Array.isArray(g.versions) ? g.versions.length : 0), 0)
+        : 0;
+      const officeToolCount = Array.isArray(officeToolsData) ? officeToolsData.length : 0;
+      const officeWorkflowCount = Array.isArray(officeWorkflowsData) ? officeWorkflowsData.length : 0;
+      const utilityCount = Array.isArray(studyUtilitiesData) ? studyUtilitiesData.length : 0;
+      const extraAiAllCount = Array.isArray(extraAiToolsData) ? extraAiToolsData.length : 0;
+      const extraAiVisibleCount = Array.isArray(extraAiToolsData)
+        ? (desktop ? extraAiAllCount : extraAiToolsData.filter(t => !t.desktopOnly).length)
+        : 0;
+      const focusBuiltInCount = document.querySelectorAll('#page5FocusDocsSection article').length || 3;
+      const savedToolCount = Array.isArray(savedTools) ? new Set(savedTools).size : 0;
+      const savedPromptCount = Array.isArray(savedPrompts) ? savedPrompts.length : 0;
+      const totalUniqueCatalogTools = coreAiCount + officeToolCount + utilityCount + extraAiVisibleCount;
+
+      return {
+        desktop,
+        coreAiCount,
+        subjectGroupCount,
+        gradeCount,
+        modelGroupCount,
+        modelVersionCount,
+        officeToolCount,
+        officeWorkflowCount,
+        utilityCount,
+        extraAiAllCount,
+        extraAiVisibleCount,
+        focusBuiltInCount,
+        savedToolCount,
+        savedPromptCount,
+        savedTotalCount: savedToolCount + savedPromptCount,
+        totalUniqueCatalogTools
+      };
+    }
+
+    function setPillCountBadge(btn, countText) {
+      if (!btn) return;
+      let badge = btn.querySelector('.auto-count-tag');
+      if (!badge) {
+        badge = document.createElement('span');
+        badge.className = 'auto-count-tag ml-1 opacity-80 font-mono text-[11px]';
+        btn.appendChild(badge);
+      }
+      badge.textContent = `(${countText})`;
+    }
+
+    function syncDynamicCatalogCounts() {
+      const s = computeExactCatalogStats();
+
+      // Page 1 Hero & Empty State
+      const heroCountEl = document.getElementById('heroCoreAiCount');
+      if (heroCountEl) heroCountEl.textContent = s.coreAiCount;
+      const heroBadgeEl = document.getElementById('heroCoreAiBadge');
+      if (heroBadgeEl) heroBadgeEl.textContent = `${s.coreAiCount} Core AI`;
+      const emptyUtilEl = document.getElementById('emptyStateUtilitiesCount');
+      if (emptyUtilEl) emptyUtilEl.textContent = s.utilityCount;
+      const emptyExtraEl = document.getElementById('emptyStateExtraAiCount');
+      if (emptyExtraEl) emptyExtraEl.textContent = s.extraAiVisibleCount;
+
+      // Page 1 Category Filter Pills
+      document.querySelectorAll('#categoryFilterBar .cat-pill').forEach(btn => {
+        const cat = btn.getAttribute('data-cat');
+        if (cat === 'all') {
+          btn.textContent = `Tất cả AI Chủ Lực (${s.coreAiCount})`;
+        } else if (cat) {
+          const cnt = aiToolsData.filter(t => Array.isArray(t.categories) && t.categories.includes(cat)).length;
+          setPillCountBadge(btn, cnt);
+        }
+      });
+
+      // Page 2 Subject Summary Badge
+      const p2Badge = document.getElementById('subjectCountSummaryBadge');
+      if (p2Badge) {
+        p2Badge.textContent = `${s.subjectGroupCount} nhóm môn • ${s.gradeCount} khối lớp`;
+      }
+
+      // Page 3 Brand Filter Pills
+      document.querySelectorAll('#modelBrandFilter .brand-pill').forEach(btn => {
+        const brand = btn.getAttribute('data-brand');
+        if (brand === 'all') {
+          btn.textContent = `Tất cả (${s.modelGroupCount} nhóm • ${s.modelVersionCount} bản)`;
+        } else if (brand) {
+          const found = aiVersionsData.find(g => g.brand === brand);
+          const cnt = found && Array.isArray(found.versions) ? found.versions.length : 0;
+          setPillCountBadge(btn, cnt);
+        }
+      });
+
+      // Page 4 Office Filter Pills
+      document.querySelectorAll('#officeCategoryTabs .office-tab').forEach(btn => {
+        const cat = btn.getAttribute('data-office');
+        if (cat === 'all') {
+          btn.textContent = `Tất cả (${s.officeToolCount} công cụ chủ lực)`;
+        } else if (cat) {
+          const cnt = officeToolsData.filter(t => t.category === cat).length;
+          setPillCountBadge(btn, cnt);
+        }
+      });
+
+      // Page 5 Hub & Sub-section Counters
+      const p5Util = document.getElementById('p5HubUtilitiesCount');
+      if (p5Util) p5Util.textContent = `${s.utilityCount} công cụ`;
+      const p5Extra = document.getElementById('p5HubExtraAiCount');
+      if (p5Extra) p5Extra.textContent = `${s.extraAiVisibleCount} AI bổ trợ`;
+      const p5Focus = document.getElementById('p5HubFocusDocsCount');
+      if (p5Focus) p5Focus.textContent = `${s.focusBuiltInCount} tiện ích tích hợp`;
+      const utilBadge = document.getElementById('studyUtilitiesCountBadge');
+      if (utilBadge) utilBadge.textContent = `${s.utilityCount} công cụ`;
+
+      // Page 5 Extra AI Filter Pills
+      const visibleExtraList = s.desktop ? extraAiToolsData : extraAiToolsData.filter(t => !t.desktopOnly);
+      document.querySelectorAll('#extraAiFilterBar .extracat-pill').forEach(btn => {
+        const cat = btn.getAttribute('data-extracat');
+        if (cat === 'all') {
+          btn.textContent = `Tất cả (${visibleExtraList.length} công cụ)`;
+        } else if (cat) {
+          const cnt = visibleExtraList.filter(t => t.extraCat === cat).length;
+          setPillCountBadge(btn, cnt);
+        }
+      });
+
+      // Footer total catalog count
+      const footerCatalog = document.getElementById('footerTotalCatalogCount');
+      if (footerCatalog) {
+        footerCatalog.textContent = `${s.totalUniqueCatalogTools} công cụ`;
+      }
+
+      // Refresh modal breakdown if open
+      renderSiteStatsModalContent();
+    }
+
+    function readLocalVisitStats() {
+      try {
+        const raw = localStorage.getItem(VISIT_STATS_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed.total === 'number' && parsed.byDate && typeof parsed.byDate === 'object') {
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return { total: 0, byDate: {}, lastVisit: null };
+    }
+
+    function writeLocalVisitStats(stats) {
+      try {
+        localStorage.setItem(VISIT_STATS_STORAGE_KEY, JSON.stringify(stats));
+      } catch (e) {}
+    }
+
+    function hasSessionBeenCounted() {
+      try {
+        if (sessionStorage.getItem(VISIT_SESSION_KEY) === '1') return true;
+      } catch (e) {}
+      return Boolean(window.__aiEduhubSessionVisitCounted);
+    }
+
+    function markSessionCounted() {
+      window.__aiEduhubSessionVisitCounted = true;
+      try {
+        sessionStorage.setItem(VISIT_SESSION_KEY, '1');
+      } catch (e) {}
+    }
+
+    async function fetchCounterApi(key, increment) {
+      const action = increment ? 'hit' : 'get';
+      const endpoint = `${COUNT_API_BASE}/${action}/${encodeURIComponent(key)}`;
+      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), 5000) : null;
+      try {
+        const res = await fetch(endpoint, {
+          method: 'GET',
+          mode: 'cors',
+          cache: 'no-store',
+          signal: controller ? controller.signal : undefined
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const rawVal = data && (data.value !== undefined ? data.value : data.count);
+        const val = Number(rawVal);
+        if (!Number.isFinite(val) || val < 0) throw new Error('Invalid count payload');
+        return Math.floor(val);
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+    }
+
+    function updateVisitCounterUI() {
+      const totalStr = formatVNNumber(siteVisitState.total);
+      const todayStr = formatVNNumber(siteVisitState.today);
+
+      const fTotal = document.getElementById('footerTotalVisits');
+      if (fTotal) fTotal.textContent = totalStr;
+      const fToday = document.getElementById('footerTodayVisits');
+      if (fToday) fToday.textContent = todayStr;
+      const mLabel = document.getElementById('mobileMenuVisitsLabel');
+      if (mLabel) mLabel.textContent = totalStr;
+
+      const fBadge = document.getElementById('footerVisitModeBadge');
+      const fDot = document.getElementById('footerVisitDot');
+      const mBadge = document.getElementById('modalVisitModeBadge');
+      const mNote = document.getElementById('modalVisitNote');
+
+      if (siteVisitState.mode === 'global') {
+        if (fBadge) {
+          fBadge.textContent = 'Toàn cầu';
+          fBadge.className = 'px-1.5 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950/80 border border-emerald-200 dark:border-emerald-800 text-[10px] font-bold text-emerald-700 dark:text-emerald-300';
+        }
+        if (fDot) fDot.className = 'w-2 h-2 rounded-full bg-emerald-500 shrink-0';
+        if (mBadge) {
+          mBadge.textContent = 'Toàn cầu (Trực tuyến)';
+          mBadge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300';
+        }
+        if (mNote) {
+          mNote.textContent = `Đang cộng dồn tổng lượt truy cập thực tế của mọi người dùng từ ${VISIT_TRACKING_SINCE} (đồng bộ toàn cầu qua CountAPI). Tải lại trang (F5) trong cùng phiên mở tab sẽ không cộng trùng.`;
+        }
+      } else if (siteVisitState.mode === 'local') {
+        if (fBadge) {
+          fBadge.textContent = 'Trên máy này';
+          fBadge.className = 'px-1.5 py-0.5 rounded-md bg-amber-100 dark:bg-amber-950/80 border border-amber-200 dark:border-amber-800 text-[10px] font-bold text-amber-700 dark:text-amber-300';
+        }
+        if (fDot) fDot.className = 'w-2 h-2 rounded-full bg-amber-500 shrink-0';
+        if (mBadge) {
+          mBadge.textContent = 'Trên thiết bị này (Offline/Fallback)';
+          mBadge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 dark:bg-amber-950/80 text-amber-700 dark:text-amber-300';
+        }
+        if (mNote) {
+          mNote.textContent = 'Không kết nối được máy chủ đếm toàn cầu nên đang hiển thị số lượt mở thực tế lưu trên trình duyệt này. Tải lại trang (F5) trong cùng phiên sẽ không cộng trùng.';
+        }
+      }
+
+      renderSiteStatsModalContent();
+    }
+
+    function renderSiteStatsModalContent() {
+      const mTotal = document.getElementById('modalTotalVisits');
+      if (mTotal) mTotal.textContent = formatVNNumber(siteVisitState.total);
+      const mToday = document.getElementById('modalTodayVisits');
+      if (mToday) mToday.textContent = formatVNNumber(siteVisitState.today);
+      const mSess = document.getElementById('modalSessionStatus');
+      if (mSess) {
+        mSess.textContent = siteVisitState.sessionCounted
+          ? 'Đã ghi nhận phiên này (F5 không cộng thêm)'
+          : 'Đang kiểm tra phiên...';
+      }
+
+      const s = computeExactCatalogStats();
+      const vpBadge = document.getElementById('modalViewportModeBadge');
+      if (vpBadge) {
+        vpBadge.textContent = s.desktop
+          ? 'Chế độ máy tính (đầy đủ)'
+          : 'Chế độ điện thoại (ẩn mục chỉ dùng PC)';
+      }
+
+      const grid = document.getElementById('modalCatalogBreakdownGrid');
+      if (grid) {
+        const rows = [
+          { label: 'Tổng công cụ & tiện ích hiển thị', value: `${s.totalUniqueCatalogTools} công cụ`, sub: 'Trang 1 + Trang 4 + Trang 5' },
+          { label: 'Trang 1 • AI Chủ Lực', value: `${s.coreAiCount} AI`, sub: 'Tự động đếm từ aiToolsData' },
+          { label: 'Trang 2 • Bản Đồ Môn Học', value: `${s.subjectGroupCount} nhóm môn`, sub: `Áp dụng cho ${s.gradeCount} khối lớp` },
+          { label: 'Trang 3 • So Sánh Phiên Bản AI', value: `${s.modelVersionCount} phiên bản`, sub: `Thuộc ${s.modelGroupCount} nhóm nền tảng` },
+          { label: 'Trang 4 • AI Word & Slide', value: `${s.officeToolCount} công cụ`, sub: `Kèm ${s.officeWorkflowCount} quy trình mẫu` },
+          { label: 'Trang 5 • Học Tập & AI Bổ Trợ', value: `${s.utilityCount} + ${s.extraAiVisibleCount} công cụ`, sub: `Thêm ${s.focusBuiltInCount} tiện ích tập trung` },
+          { label: 'Danh sách đã lưu của bạn', value: `${s.savedTotalCount} mục`, sub: `${s.savedToolCount} công cụ • ${s.savedPromptCount} câu lệnh` }
+        ];
+        grid.innerHTML = rows.map(r => `
+          <div class="rounded-xl p-3 bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">${escapeHTML(r.label)}</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHTML(r.sub)}</div>
+            </div>
+            <span class="shrink-0 font-mono text-xs font-extrabold px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-indigo-600 dark:text-indigo-400">${escapeHTML(r.value)}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    async function refreshVisitStats(forceReadOnly) {
+      const todayKey = getLocalDateKey();
+      const alreadyCounted = forceReadOnly ? true : hasSessionBeenCounted();
+      const shouldIncrement = !alreadyCounted;
+
+      // Always keep accurate local stats in sync (incrementing strictly once per new session)
+      const localStats = readLocalVisitStats();
+      if (shouldIncrement) {
+        localStats.total = (localStats.total || 0) + 1;
+        localStats.byDate[todayKey] = (localStats.byDate[todayKey] || 0) + 1;
+        localStats.lastVisit = new Date().toISOString();
+        // Keep last 30 days only to avoid bloating localStorage
+        const keys = Object.keys(localStats.byDate).sort();
+        while (keys.length > 30) {
+          delete localStats.byDate[keys.shift()];
+        }
+        writeLocalVisitStats(localStats);
+        markSessionCounted();
+      } else if ((localStats.total || 0) === 0) {
+        localStats.total = 1;
+        localStats.byDate[todayKey] = 1;
+        writeLocalVisitStats(localStats);
+      }
+
+      siteVisitState.localTotal = localStats.total;
+      siteVisitState.localToday = localStats.byDate[todayKey] || 1;
+      siteVisitState.sessionCounted = true;
+
+      // Show local immediately while global counter resolves so UI never looks stuck
+      if (siteVisitState.mode === 'loading') {
+        siteVisitState.total = siteVisitState.localTotal;
+        siteVisitState.today = siteVisitState.localToday;
+        updateVisitCounterUI();
+      }
+
+      try {
+        const [globalTotal, globalToday] = await Promise.all([
+          fetchCounterApi(GLOBAL_TOTAL_VISIT_KEY, shouldIncrement),
+          fetchCounterApi(`ai_eduhub_v43_daily_${todayKey}`, shouldIncrement)
+        ]);
+        siteVisitState.total = globalTotal;
+        siteVisitState.today = globalToday;
+        siteVisitState.mode = 'global';
+        siteVisitState.lastUpdated = new Date().toISOString();
+      } catch (err) {
+        siteVisitState.total = siteVisitState.localTotal;
+        siteVisitState.today = siteVisitState.localToday;
+        siteVisitState.mode = 'local';
+        siteVisitState.lastUpdated = new Date().toISOString();
+      }
+      updateVisitCounterUI();
+      if (forceReadOnly && typeof showToast === 'function') {
+        showToast('Đã cập nhật số liệu thống kê mới nhất!');
+      }
+    }
+
+    function openSiteStatsModal() {
+      const modal = document.getElementById('siteStatsModal');
+      if (!modal) return;
+      syncDynamicCatalogCounts();
+      updateVisitCounterUI();
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      lucide.createIcons();
+    }
+
+    function closeSiteStatsModal() {
+      const modal = document.getElementById('siteStatsModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      syncDynamicCatalogCounts();
+      refreshVisitStats(false);
+
+      const statsModal = document.getElementById('siteStatsModal');
+      if (statsModal) {
+        statsModal.addEventListener('click', (e) => {
+          if (e.target === statsModal) closeSiteStatsModal();
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          const m = document.getElementById('siteStatsModal');
+          if (m && !m.classList.contains('hidden')) closeSiteStatsModal();
+        }
+      });
+
+      let resizeTimer = null;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          syncDynamicCatalogCounts();
+          if (typeof renderExtraAITools === 'function') renderExtraAITools();
+        }, 150);
+      });
     });
 </script>
 </body>
